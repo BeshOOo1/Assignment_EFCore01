@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Assignment_EFCore01.Migrations
 {
     [DbContext(typeof(ItiDbContext))]
-    [Migration("20250913171232_initial")]
-    partial class initial
+    [Migration("20250920181412_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -47,6 +47,22 @@ namespace Assignment_EFCore01.Migrations
                     b.ToTable("courses");
                 });
 
+            modelBuilder.Entity("Assignment_EFCore01.Models.CourseIns", b =>
+                {
+                    b.Property<int>("InstructorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Evaluate")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("InstructorId", "CourseId");
+
+                    b.ToTable("CourseIns");
+                });
+
             modelBuilder.Entity("Assignment_EFCore01.Models.Department", b =>
                 {
                     b.Property<int>("Id")
@@ -68,11 +84,11 @@ namespace Assignment_EFCore01.Migrations
 
             modelBuilder.Entity("Assignment_EFCore01.Models.Instructor", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("InstructorId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("InstructorId"));
 
                     b.Property<string>("Address")
                         .HasColumnType("nvarchar(max)");
@@ -89,7 +105,7 @@ namespace Assignment_EFCore01.Migrations
                     b.Property<double>("Salary")
                         .HasColumnType("float");
 
-                    b.HasKey("Id");
+                    b.HasKey("InstructorId");
 
                     b.ToTable("Instructors");
                 });
@@ -103,7 +119,9 @@ namespace Assignment_EFCore01.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudentId"));
 
                     b.Property<string>("Address")
-                        .HasColumnType("nvarchar(max)");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("Elmahmoudia");
 
                     b.Property<int?>("Age")
                         .HasColumnType("int");
@@ -117,6 +135,22 @@ namespace Assignment_EFCore01.Migrations
                     b.HasKey("StudentId");
 
                     b.ToTable("students");
+                });
+
+            modelBuilder.Entity("Assignment_EFCore01.Models.StudentCourse", b =>
+                {
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Grade")
+                        .HasColumnType("int");
+
+                    b.HasKey("StudentId", "CourseId");
+
+                    b.ToTable("StudentCourse");
                 });
 
             modelBuilder.Entity("Assignment_EFCore01.Models.Topic", b =>

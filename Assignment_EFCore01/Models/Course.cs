@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,5 +14,11 @@ namespace Assignment_EFCore01.Models
         public string? Name { get; set; }
         public int Duration { get; set; }
         public string? Description { get; set; }
+        public ICollection<StudentCourse> StudentCourses { get; set; } = new HashSet<StudentCourse>();
+
+        public ICollection<CourseIns> CourseIns { get; set; } = new HashSet<CourseIns>();
+        [ForeignKey(nameof(Topic))]
+        public int? TopicId { get; set; }
+        public Topic Topic { get; set; } = null!;
     }
 }
