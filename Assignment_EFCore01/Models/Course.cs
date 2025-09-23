@@ -8,13 +8,13 @@ using System.Threading.Tasks;
 
 namespace Assignment_EFCore01.Models
 {
-    internal class Course
+    public class Course
     {
         public int Id { get; set; }
         public string? Name { get; set; }
         public int Duration { get; set; }
         public string? Description { get; set; }
-        public ICollection<StudentCourse> StudentCourses { get; set; } = new HashSet<StudentCourse>();
+        public  ICollection<StudentCourse> StudentCourses { get; set; } = new HashSet<StudentCourse>();
 
         public ICollection<CourseIns> CourseIns { get; set; } = new HashSet<CourseIns>();
         [ForeignKey(nameof(Topic))]

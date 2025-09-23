@@ -10,6 +10,7 @@ namespace Assignment_EFCore01.Models
     {
         public int Id { get; set; }
         public string? Name { get; set; }
-        
+
+        public ICollection<Course> Course { get; set; } = new HashSet<Course>();
     }
 }

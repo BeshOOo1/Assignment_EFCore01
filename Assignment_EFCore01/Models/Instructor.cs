@@ -18,7 +18,7 @@ namespace Assignment_EFCore01.Models
         public double HourRate { get; set; }
 
         [InverseProperty(nameof(Department.Manager))]
-        public Department ManageDepartment { get; set; }
+        public  Department ManageDepartment { get; set; }
 
         [ForeignKey(nameof(WorkForDepartment))]
         public int? DepartmentId { get; set; }

@@ -16,7 +16,7 @@ namespace Assignment_EFCore01.Models
         public int? Age { get; set; }
 
         [ForeignKey(nameof(Department))]
-        public int? DepartmentId { get; set; }
+        public  int? DepartmentId { get; set; }
         public Department Department { get; set; } = null!;
         public ICollection<StudentCourse> StudentCourses { get; set; } = new HashSet<StudentCourse>(); 
     }

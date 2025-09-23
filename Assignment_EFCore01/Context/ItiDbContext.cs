@@ -20,7 +20,10 @@ namespace Assignment_EFCore01.Context
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server = DESKTOP-5K15M44; Database = ItiDbContext; Trusted_Connection = True; TrustServerCertificate = True");
+            optionsBuilder.UseSqlServer("Server = DESKTOP-5K15M44; Database = ItiDbContext; Trusted_Connection = True; TrustServerCertificate = True")
+                          .UseLazyLoadingProxies();
+              
+            
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
